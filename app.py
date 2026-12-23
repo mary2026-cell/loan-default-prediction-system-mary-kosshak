@@ -1,97 +1,15 @@
-
+app_py_content = """
 import streamlit as st
 import joblib
 import pandas as pd
 
-
-# ==========================================
-# LOAN DEFAULT PREDICTION SYSTEM
-# ==========================================
+# PAGE CONFIGURATION
 
 st.set_page_config(
-    page_title="Loan Default Prediction System",
-    page_icon="🏦",
+    page_title="Loan Default Prediction",
+    page_icon="💳",
     layout="wide"
 )
-
-st.markdown("""
-<style>
-
-.stApp {
-    background-color: #F0F4FA;
-}
-
-/* Main Header */
-.hero {
-    background: linear-gradient(
-        120deg,
-        #071B33 0%,
-        #123F70 55%,
-        #087E8B 100%
-    );
-    padding: 45px 30px;
-    border-radius: 20px;
-    text-align: center;
-    margin-bottom: 30px;
-    border-bottom: 5px solid #F5C451;
-    box-shadow: 0 8px 25px rgba(7, 27, 51, 0.18);
-}
-
-/* Bank Icon */
-.hero-icon {
-    font-size: 55px;
-    margin-bottom: 12px;
-}
-
-/* Main Title */
-.hero h1 {
-    color: #FFFFFF;
-    font-size: 42px;
-    font-weight: 850;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
-}
-
-/* Subtitle */
-.hero h3 {
-    color: #5EF0D2;
-    font-size: 22px;
-    font-weight: 600;
-}
-
-/* Description */
-.hero p {
-    color: #F5D88B;
-    font-size: 16px;
-    margin-top: 18px;
-    font-weight: 500;
-}
-
-/* Dashboard text */
-.stMarkdown {
-    color: #17365D;
-}
-
-</style>
-
-<div class="hero">
-
-    <div class="hero-icon">🏛️</div>
-
-    <h1>Loan Default Prediction System</h1>
-
-    <h3>
-        Machine Learning Powered Credit Risk Assessment Dashboard
-    </h3>
-
-    <p>
-        ✦ Loan Default Prediction Dashboard
-        | Machine Learning Project ✦
-    </p>
-
-</div>
-""", unsafe_allow_html=True)
-
 
 # LOAD MODEL
 
@@ -327,3 +245,9 @@ st.divider()
 st.caption(
     "Loan Default Prediction Dashboard | Machine Learning Project"
 )
+"""
+
+with open("app.py", "w") as f:
+    f.write(app_py_content)
+
+print("app.py has been created successfully!")
