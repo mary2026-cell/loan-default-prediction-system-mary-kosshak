@@ -1,4 +1,5 @@
-app_py_content = """
+
+app_py_content = r'''
 import streamlit as st
 import joblib
 import pandas as pd
@@ -6,75 +7,89 @@ import pandas as pd
 # PAGE CONFIGURATION
 
 st.set_page_config(
-    page_title="Loan Default Prediction",
-    page_icon="💳",
+    page_title="Loan Approval Prediction System",
+    page_icon="🏦",
     layout="wide"
 )
 
-# LOAD TRAINED MODEL AND PREPROCESSING FILES
+# LOAD MODEL AND PREPROCESSING FILES
 
 model = joblib.load("loan_prediction_model.pkl")
-
 scaler = joblib.load("loan_scaler.pkl")
-
 model_columns = joblib.load("model_columns.pkl")
-# CUSTOM CSS
 
-st.markdown('''
+# CUSTOM DESIGN
 
-''', unsafe_allow_html=True)
+st.markdown("""
+<style>
+.stApp {
+    background-color: #F0F4FA;
+}
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #071B33 0%,
+        #123F70 55%,
+        #087E8B 100%
+    );
+    padding: 45px 30px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 5px solid #F5C451;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 38px;
+}
+
+.hero h3 {
+    color: #5EF0D2;
+}
+
+.hero p {
+    color: #F5D88B;
+}
+</style>
+
+<div class="hero">
+    <div style="font-size:55px;">🏛️</div>
+    <h1>Loan Approval Prediction System</h1>
+    <h3>Machine Learning Powered Loan Approval Dashboard</h3>
+    <p>✦ Machine Learning Project ✦</p>
+</div>
+""", unsafe_allow_html=True)
 
 # SIDEBAR
 
 with st.sidebar:
 
-    st.image(
-        "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
-        width=150
-    )
-
     st.title("📊 Project Overview")
 
-    st.markdown('''
-    ### Models Used
+    st.markdown("""
+    ### Model Used
 
     - Logistic Regression
-    - Random Forest
-    - XGBoost
 
+    ### Objective
 
-   ### Objective
+    Predict whether a loan application
+    is likely to be approved or rejected.
 
-Predict whether a loan application is likely to be approved or rejected.
+    ### Features
 
-   ### Features
+    - Loan approval prediction
+    - Applicant information analysis
+    - Machine learning decision support
+    """)
 
-- Loan approval prediction
-- Applicant information analysis
-- Machine learning decision support
     st.divider()
 
     st.info(
-        "Built with Streamlit, Scikit-Learn and XGBoost."
+        "Built with Streamlit, Python and Scikit-Learn."
     )
-
-# HEADER
-
-st.markdown(
-    "💳 Loan Default Prediction System",
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    "Machine Learning Powered Credit Risk Assessment Dashboard",
-    unsafe_allow_html=True
-)
-st.markdown(
-    "Machine Learning Powered Credit Risk Assessment Dashboard",
-    unsafe_allow_html=True
-)
-
-st.divider()
 
 # INPUT SECTION
 
@@ -83,32 +98,46 @@ st.subheader("Applicant Information")
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    Gender = st.selectbox("Gender", ["Male", "Female"])
-    Married = st.selectbox("Married", ["Yes", "No"])
+
+    Gender = st.selectbox(
+        "Gender",
+        ["Male", "Female"]
+    )
+
+    Married = st.selectbox(
+        "Married",
+        ["Yes", "No"]
+    )
+
     Dependents = st.selectbox(
         "Number of Dependents",
         ["0", "1", "2", "3+"]
     )
+
     Education = st.selectbox(
         "Education",
         ["Graduate", "Not Graduate"]
     )
 
 with col2:
+
     Self_Employed = st.selectbox(
         "Self Employed",
         ["Yes", "No"]
     )
+
     ApplicantIncome = st.number_input(
         "Applicant Income",
         min_value=0,
         value=5000
     )
+
     CoapplicantIncome = st.number_input(
         "Coapplicant Income",
         min_value=0,
         value=0
     )
+
     LoanAmount = st.number_input(
         "Loan Amount",
         min_value=1,
@@ -116,15 +145,18 @@ with col2:
     )
 
 with col3:
+
     Loan_Amount_Term = st.number_input(
         "Loan Amount Term (Months)",
         min_value=1,
         value=360
     )
+
     Credit_History = st.selectbox(
         "Credit History",
         [1.0, 0.0]
     )
+
     Property_Area = st.selectbox(
         "Property Area",
         ["Urban", "Semiurban", "Rural"]
@@ -132,7 +164,7 @@ with col3:
 
 # PREDICTION
 
-if st.button("Predict Loan Approval"):
+if st.button("🔍 Predict Loan Approval"):
 
     input_data = pd.DataFrame([{
         "Gender": Gender,
@@ -148,79 +180,45 @@ if st.button("Predict Loan Approval"):
         "Property_Area": Property_Area
     }])
 
+    # Encode categorical variables
+
     input_data = pd.get_dummies(
         input_data,
         drop_first=True
     )
+
+    # Match training columns
 
     input_data = input_data.reindex(
         columns=model_columns,
         fill_value=0
     )
 
+    # Scale input data
+
     input_scaled = scaler.transform(input_data)
 
+    # Make prediction
+
     prediction = model.predict(input_scaled)[0]
+
+    # DISPLAY RESULT
 
     st.divider()
     st.subheader("Prediction Result")
 
     if prediction == "Y":
-        st.success("Congratulations! Your loan is predicted to be APPROVED.")
+
+        st.success(
+            "Congratulations! Your loan is predicted to be APPROVED."
+        )
+
     else:
-        st.error("Your loan is predicted to be REJECTED.")
 
-if st.button("🔍 Predict Loan Risk"):
+        st.error(
+            "Your loan is predicted to be REJECTED."
+        )
 
-    # Create a dictionary for the input features
-    input_dict = {
-        'Age': [Age],
-        'Income': [Income],
-        'LoanAmount': [LoanAmount],
-        'CreditScore': [CreditScore],
-        'MonthsEmployed': [MonthsEmployed],
-        'NumCreditLines': [NumCreditLines],
-        'InterestRate': [InterestRate],
-        'LoanTerm': [LoanTerm],
-        'DTIRatio': [DTIRatio]
-    }
-
-    # Create a DataFrame from the input dictionary
-    input_data_df = pd.DataFrame(input_dict)
-
-
-    # Get the column names from the training data X
-    # This list is obtained from the kernel state's 'X' variable.
-    expected_columns = [
-        'Age', 'Income', 'LoanAmount', 'CreditScore', 'MonthsEmployed',
-        'NumCreditLines', 'InterestRate', 'LoanTerm', 'DTIRatio',
-        'Education_High School', "Education_Master's", 'Education_PhD',
-        'EmploymentType_Part-time', 'EmploymentType_Self-employed', 'EmploymentType_Un'
-        'EmploymentType_Unemployed', 'MaritalStatus_Married', 'MaritalStatus_Single',
-        'HasMortgage_Yes', 'HasDependents_Yes', 'LoanPurpose_Business',
-        'LoanPurpose_Education', 'LoanPurpose_Home', 'LoanPurpose_Other',
-        'HasCoSigner_Yes'
-    ]
-
-
-input_scaled = scaler.transform(input_data)
-
-prediction = model.predict(input_scaled)[0]
-    st.divider()
-
-    st.subheader("Prediction Result")
-
-    colA, colB = st.columns(2)
-
-    with colA:
-
-        if prediction == 1:
-
-
-           if prediction == "Y":
-    st.success("Congratulations! Your loan is predicted to be APPROVED.")
-else:
-    st.error("Your loan is predicted to be REJECTED.")
 # FOOTER
 
 st.divider()
@@ -228,9 +226,9 @@ st.divider()
 st.caption(
     "Loan Approval Prediction System | Machine Learning Project"
 )
-"""
+'''
 
-with open("app.py", "w") as f:
+with open("app.py", "w", encoding="utf-8") as f:
     f.write(app_py_content)
 
 print("app.py has been created successfully!")
