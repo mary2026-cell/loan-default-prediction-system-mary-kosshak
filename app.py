@@ -220,10 +220,9 @@ if st.button("🔍 Predict Loan Risk"):
 
     prediction = model.predict(final_input_df)[0]
 
-    probability = model.predict_proba(
-        final_input_df
-    )[0][1]
+    input_scaled = scaler.transform(input_data)
 
+prediction = model.predict(input_scaled)[0]
     st.divider()
 
     st.subheader("Prediction Result")
