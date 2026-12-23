@@ -234,39 +234,11 @@ if st.button("🔍 Predict Loan Risk"):
 
         if prediction == 1:
 
-            st.error(
-                f'''
-                ⚠️ HIGH DEFAULT RISK
 
-                Probability of Default:
-                {probability:.2%}
-                '''
-            )
-
-        else:
-
-            st.success(
-                f'''
-                ✅ LOW DEFAULT RISK
-
-                Confidence:
-                {(1-probability):.2%}
-                '''
-            )
-
-    with colB:
-
-        st.metric(
-            "Default Probability",
-            f"{probability:.2%}"
-        )
-
-        st.progress(float(probability))
-    st.metric(
-        "Risk Level",
-        "High Risk" if prediction == 1 else "Low Risk"
-    )
-
+           if prediction == "Y":
+    st.success("Congratulations! Your loan is predicted to be APPROVED.")
+else:
+    st.error("Your loan is predicted to be REJECTED.")
 # FOOTER
 
 st.divider()
