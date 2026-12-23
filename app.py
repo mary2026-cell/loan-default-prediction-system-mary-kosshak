@@ -202,25 +202,8 @@ if st.button("🔍 Predict Loan Risk"):
         'HasCoSigner_Yes'
     ]
 
-    # Create an empty DataFrame with all expected columns
-    final_input_df = pd.DataFrame(columns=expected_columns)
 
-    # Populate the known numeric features
-    for col in input_data_df.columns:
-        if col in final_input_df.columns:
-            final_input_df[col] = input_data_df[col]
-
-    # Fill all other columns (categorical one-hot encoded) with 0
-    for col in final_input_df.columns:
-        if col not in input_data_df.columns:
-            final_input_df[col] = 0
-
-    # Ensure the order of columns matches the training data 'X'
-    final_input_df = final_input_df[expected_columns]
-
-    prediction = model.predict(final_input_df)[0]
-
-    input_scaled = scaler.transform(input_data)
+input_scaled = scaler.transform(input_data)
 
 prediction = model.predict(input_scaled)[0]
     st.divider()
