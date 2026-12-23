@@ -72,74 +72,97 @@ st.divider()
 
 # INPUT SECTION
 
+st.subheader("Applicant Information")
+
 col1, col2, col3 = st.columns(3)
 
 with col1:
-
-    Age = st.number_input(
-        "Age",
-        min_value=18,
-        max_value=100,
-        value=30
+    Gender = st.selectbox("Gender", ["Male", "Female"])
+    Married = st.selectbox("Married", ["Yes", "No"])
+    Dependents = st.selectbox(
+        "Number of Dependents",
+        ["0", "1", "2", "3+"]
     )
-
-    Income = st.number_input(
-        "Income",
-        min_value=1000,
-        value=50000
-    )
-
-    LoanAmount = st.number_input(
-        "Loan Amount",
-        min_value=1000,
-        value=10000
+    Education = st.selectbox(
+        "Education",
+        ["Graduate", "Not Graduate"]
     )
 
 with col2:
-
-    CreditScore = st.number_input(
-        "Credit Score",
-        min_value=300,
-        max_value=850,
-        value=650
+    Self_Employed = st.selectbox(
+        "Self Employed",
+        ["Yes", "No"]
     )
-
-    InterestRate = st.number_input(
-        "Interest Rate (%)",
-        min_value=1.0,
-        max_value=40.0,
-        value=10.0
+    ApplicantIncome = st.number_input(
+        "Applicant Income",
+        min_value=0,
+        value=5000
     )
-
-    LoanTerm = st.number_input(
-        "Loan Term (Months)",
-        min_value=6,
-        max_value=360,
-        value=36
+    CoapplicantIncome = st.number_input(
+        "Coapplicant Income",
+        min_value=0,
+        value=0
+    )
+    LoanAmount = st.number_input(
+        "Loan Amount",
+        min_value=1,
+        value=150
     )
 
 with col3:
-
-    MonthsEmployed = st.number_input(
-        "Months Employed",
-        min_value=0,
-        value=24
+    Loan_Amount_Term = st.number_input(
+        "Loan Amount Term (Months)",
+        min_value=1,
+        value=360
     )
-
-    NumCreditLines = st.number_input(
-        "Number of Credit Lines",
-        min_value=0,
-        value=5
+    Credit_History = st.selectbox(
+        "Credit History",
+        [1.0, 0.0]
     )
-
-    DTIRatio = st.number_input(
-        "Debt-to-Income Ratio",
-        min_value=0.0,
-        max_value=1.0,
-        value=0.30
+    Property_Area = st.selectbox(
+        "Property Area",
+        ["Urban", "Semiurban", "Rural"]
     )
 
 # PREDICTION
+
+if st.button("Predict Loan Approval"):
+
+    input_data = pd.DataFrame([{
+        "Gender": Gender,
+        "Married": Married,
+        "Dependents": Dependents,
+        "Education": Education,
+        "Self_Employed": Self_Employed,
+        "ApplicantIncome": ApplicantIncome,
+        "CoapplicantIncome": CoapplicantIncome,
+        "LoanAmount": LoanAmount,
+        "Loan_Amount_Term": Loan_Amount_Term,
+        "Credit_History": Credit_History,
+        "Property_Area": Property_Area
+    }])
+
+    input_data = pd.get_dummies(
+        input_data,
+        drop_first=True
+    )
+
+    input_data = input_data.reindex(
+        columns=model_columns,
+        fill_value=0
+    )
+
+    input_scaled = scaler.transform(input_data)
+
+    prediction = model.predict(input_scaled)[0]
+
+    st.divider()
+    st.subheader("Prediction Result")
+
+    if prediction == "Y":
+        st.success("Congratulations! Your loan is predicted to be APPROVED.")
+    else:
+        st.error("Your loan is predicted to be REJECTED.")
 
 if st.button("🔍 Predict Loan Risk"):
 
