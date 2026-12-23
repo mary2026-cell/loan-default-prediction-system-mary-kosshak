@@ -11,10 +11,13 @@ st.set_page_config(
     layout="wide"
 )
 
-# LOAD MODEL
+# LOAD TRAINED MODEL AND PREPROCESSING FILES
 
-model = joblib.load("loan_default_model.pkl")
+model = joblib.load("loan_prediction_model.pkl")
 
+scaler = joblib.load("loan_scaler.pkl")
+
+model_columns = joblib.load("model_columns.pkl")
 # CUSTOM CSS
 
 st.markdown('''
@@ -39,17 +42,16 @@ with st.sidebar:
     - Random Forest
     - XGBoost
 
-    ### Objective
 
-    Predict whether a borrower is likely to default on a loan.
+   ### Objective
 
-    ### Features
+Predict whether a loan application is likely to be approved or rejected.
 
-    - Real-time prediction
-    - Risk probability
-    - ML-powered decision support
-    ''')
+   ### Features
 
+- Loan approval prediction
+- Applicant information analysis
+- Machine learning decision support
     st.divider()
 
     st.info(
@@ -63,6 +65,10 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+st.markdown(
+    "Machine Learning Powered Credit Risk Assessment Dashboard",
+    unsafe_allow_html=True
+)
 st.markdown(
     "Machine Learning Powered Credit Risk Assessment Dashboard",
     unsafe_allow_html=True
@@ -266,7 +272,7 @@ if st.button("🔍 Predict Loan Risk"):
 st.divider()
 
 st.caption(
-    "Loan Default Prediction Dashboard | Machine Learning Project"
+    "Loan Approval Prediction System | Machine Learning Project"
 )
 """
 
