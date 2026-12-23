@@ -1,10 +1,11 @@
 
-app_py_content = r'''
 import streamlit as st
 import joblib
 import pandas as pd
 
+# ==========================================
 # PAGE CONFIGURATION
+# ==========================================
 
 st.set_page_config(
     page_title="Loan Approval Prediction System",
@@ -12,13 +13,17 @@ st.set_page_config(
     layout="wide"
 )
 
+# ==========================================
 # LOAD MODEL AND PREPROCESSING FILES
+# ==========================================
 
-model = joblib.load("loan_prediction_model.pkl")
+model = joblib.load("loan_default_model.pkl")
 scaler = joblib.load("loan_scaler.pkl")
 model_columns = joblib.load("model_columns.pkl")
 
+# ==========================================
 # CUSTOM DESIGN
+# ==========================================
 
 st.markdown("""
 <style>
@@ -62,7 +67,9 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+# ==========================================
 # SIDEBAR
+# ==========================================
 
 with st.sidebar:
 
@@ -91,78 +98,64 @@ with st.sidebar:
         "Built with Streamlit, Python and Scikit-Learn."
     )
 
-# INPUT SECTION
+# ==========================================
+# APPLICANT INFORMATION
+# ==========================================
 
 st.subheader("Applicant Information")
 
 col1, col2, col3 = st.columns(3)
 
 with col1:
-
     Gender = st.selectbox(
-        "Gender",
-        ["Male", "Female"]
+        "Gender", ["Male", "Female"]
     )
 
     Married = st.selectbox(
-        "Married",
-        ["Yes", "No"]
+        "Married", ["Yes", "No"]
     )
 
     Dependents = st.selectbox(
-        "Number of Dependents",
-        ["0", "1", "2", "3+"]
+        "Number of Dependents", ["0", "1", "2", "3+"]
     )
 
     Education = st.selectbox(
-        "Education",
-        ["Graduate", "Not Graduate"]
+        "Education", ["Graduate", "Not Graduate"]
     )
 
 with col2:
-
     Self_Employed = st.selectbox(
-        "Self Employed",
-        ["Yes", "No"]
+        "Self Employed", ["Yes", "No"]
     )
 
     ApplicantIncome = st.number_input(
-        "Applicant Income",
-        min_value=0,
-        value=5000
+        "Applicant Income", min_value=0, value=5000
     )
 
     CoapplicantIncome = st.number_input(
-        "Coapplicant Income",
-        min_value=0,
-        value=0
+        "Coapplicant Income", min_value=0, value=0
     )
 
     LoanAmount = st.number_input(
-        "Loan Amount",
-        min_value=1,
-        value=150
+        "Loan Amount", min_value=1, value=150
     )
 
 with col3:
-
     Loan_Amount_Term = st.number_input(
-        "Loan Amount Term (Months)",
-        min_value=1,
-        value=360
+        "Loan Amount Term (Months)", min_value=1, value=360
     )
 
     Credit_History = st.selectbox(
-        "Credit History",
-        [1.0, 0.0]
+        "Credit History", [1.0, 0.0]
     )
 
     Property_Area = st.selectbox(
-        "Property Area",
-        ["Urban", "Semiurban", "Rural"]
+        "Property Area", ["Urban", "Semiurban", "Rural"]
     )
 
-# PREDICTION
+# ==========================================
+# LOAN APPROVAL PREDICTION
+# ==========================================
 
 if st.button("🔍 Predict Loan Approval"):
 
@@ -180,55 +173,37 @@ if st.button("🔍 Predict Loan Approval"):
         "Property_Area": Property_Area
     }])
 
-    # Encode categorical variables
-
     input_data = pd.get_dummies(
-        input_data,
-        drop_first=True
+        input_data, drop_first=True
     )
-
-    # Match training columns
 
     input_data = input_data.reindex(
         columns=model_columns,
         fill_value=0
     )
 
-    # Scale input data
-
     input_scaled = scaler.transform(input_data)
 
-    # Make prediction
-
     prediction = model.predict(input_scaled)[0]
-
-    # DISPLAY RESULT
 
     st.divider()
     st.subheader("Prediction Result")
 
     if prediction == "Y":
-
         st.success(
             "Congratulations! Your loan is predicted to be APPROVED."
         )
-
     else:
-
         st.error(
             "Your loan is predicted to be REJECTED."
         )
 
+# ==========================================
 # FOOTER
+# ==========================================
 
 st.divider()
 
 st.caption(
     "Loan Approval Prediction System | Machine Learning Project"
 )
-'''
-
-with open("app.py", "w", encoding="utf-8") as f:
-    f.write(app_py_content)
-
-print("app.py has been created successfully!")
